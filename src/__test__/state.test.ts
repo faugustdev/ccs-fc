@@ -234,6 +234,44 @@ const executeAllTests = (State: any) => {
 				'Zoundwéogo Province',
 			]);
 		});
+
+		test('getAllStates returns all states', () => {
+			const states: IState[] = State.getAllStates();
+			expect(states.length).toBeGreaterThan(4000);
+			expect(states[0]).toHaveProperty('isoCode');
+			expect(states[0]).toHaveProperty('countryCode');
+			expect(states[0]).toHaveProperty('name');
+		});
+
+		test('getStateByCodeAndCountry returns correct state', () => {
+			const state = State.getStateByCodeAndCountry('DL', 'IN');
+			expect(state).toBeDefined();
+			expect(state.name).toEqual('Delhi');
+			expect(state.countryCode).toEqual('IN');
+			expect(state.isoCode).toEqual('DL');
+		});
+
+		test('getStateByCodeAndCountry returns undefined for invalid code', () => {
+			const state = State.getStateByCodeAndCountry('ZZ', 'IN');
+			expect(state).toBeUndefined();
+		});
+
+		test('getStateByCodeAndCountry returns undefined for undefined args', () => {
+			let stateCode;
+			let countryCode;
+			expect(State.getStateByCodeAndCountry(stateCode, 'IN')).toBeUndefined();
+			expect(State.getStateByCodeAndCountry('DL', countryCode)).toBeUndefined();
+		});
+
+		test('sortByIsoCode sorts states correctly', () => {
+			const states: IState[] = State.getStatesOfCountry('IN');
+			const sorted = State.sortByIsoCode([...states]);
+			for (let i = 1; i < sorted.length; i++) {
+				const prevKey = `${sorted[i - 1].countryCode}-${sorted[i - 1].isoCode}`;
+				const currKey = `${sorted[i].countryCode}-${sorted[i].isoCode}`;
+				expect(prevKey <= currKey).toBe(true);
+			}
+		});
 	});
 };
 
