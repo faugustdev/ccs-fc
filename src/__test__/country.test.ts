@@ -221,6 +221,21 @@ const executeAllTests = (Country: any) => {
 			const country: ICountry = Country.getCountryByCode(code);
 			expect(country).toEqual(code);
 		});
+
+		test('getAllCountries returns all countries', () => {
+			const countries: ICountry[] = Country.getAllCountries();
+			expect(countries.length).toBeGreaterThan(200);
+			expect(countries[0]).toHaveProperty('isoCode');
+			expect(countries[0]).toHaveProperty('name');
+		});
+
+		test('sortByIsoCode sorts countries correctly', () => {
+			const countries: ICountry[] = Country.getAllCountries();
+			const sorted = Country.sortByIsoCode([...countries]);
+			for (let i = 1; i < sorted.length; i++) {
+				expect(sorted[i - 1].isoCode <= sorted[i].isoCode).toBe(true);
+			}
+		});
 	});
 };
 
