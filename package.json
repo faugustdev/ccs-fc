@@ -1,14 +1,37 @@
 {
-	"name": "country-state-city",
-	"version": "3.2.1",
-	"description": "Library for fetching Country, its States and Cities",
+	"name": "@augustdev/ccs-fc",
+	"version": "4.0.0",
+	"description": "Optimized fork of country-state-city. Indexed lookups and tree-shakeable subpath exports for countries, states, and cities.",
 	"main": "./lib/cjs/index.js",
 	"module": "./lib/index.js",
 	"types": "./lib/index.d.ts",
+	"exports": {
+		".": {
+			"import": "./lib/index.js",
+			"require": "./lib/cjs/index.js",
+			"types": "./lib/index.d.ts"
+		},
+		"./country": {
+			"import": "./lib/country.js",
+			"require": "./lib/cjs/country.js",
+			"types": "./lib/country.d.ts"
+		},
+		"./state": {
+			"import": "./lib/state.js",
+			"require": "./lib/cjs/state.js",
+			"types": "./lib/state.d.ts"
+		},
+		"./city": {
+			"import": "./lib/city.js",
+			"require": "./lib/cjs/city.js",
+			"types": "./lib/city.d.ts"
+		}
+	},
 	"sideEffects": false,
 	"scripts": {
 		"test": "jest",
-		"build": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json && npm run minify",
+		"build-index": "ts-node src/scripts/buildIndex.ts",
+		"build": "npm run build-index && tsc -p tsconfig.json && tsc -p tsconfig-cjs.json && npm run minify",
 		"prepublish": "npm run build",
 		"lint": "eslint index.ts __test__ --fix",
 		"minify": "ts-node src/scripts/minify.ts",
@@ -16,14 +39,14 @@
 		"update-data":"ts-node src/scripts/combineSplitFilesToMakeALargeDatasetFiles-CSC.ts",
 		"update-data-with-gz":"gz=true ts-node src/scripts/combineSplitFilesToMakeALargeDatasetFiles-CSC.ts"
 	},
-	"author": "harpreetkhalsagtbit@gmail.com",
+	"author": "faugustdev",
 	"license": "GPL-3.0",
 	"directories": {
 		"lib": "lib"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/harpreetkhalsagtbit/country-state-city.git"
+		"url": "git+https://github.com/faugustdev/ccs-fc.git"
 	},
 	"husky": {
 		"hooks": {
@@ -40,9 +63,9 @@
 		"Filter"
 	],
 	"bugs": {
-		"url": "https://github.com/harpreetkhalsagtbit/country-state-city/issues"
+		"url": "https://github.com/faugustdev/ccs-fc/issues"
 	},
-	"homepage": "https://github.com/harpreetkhalsagtbit/country-state-city#readme",
+	"homepage": "https://github.com/faugustdev/ccs-fc#readme",
 	"devDependencies": {
 		"@types/jest": "^26.0.24",
 		"@types/node": "^16.18.11",

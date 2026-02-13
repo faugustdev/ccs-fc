@@ -1,0 +1,790 @@
+{
+  "AD": {
+    "start": 0,
+    "count": 7
+  },
+  "AE": {
+    "start": 7,
+    "count": 7
+  },
+  "AF": {
+    "start": 14,
+    "count": 33
+  },
+  "AG": {
+    "start": 47,
+    "count": 8
+  },
+  "AL": {
+    "start": 55,
+    "count": 47
+  },
+  "AM": {
+    "start": 102,
+    "count": 11
+  },
+  "AO": {
+    "start": 113,
+    "count": 17
+  },
+  "AR": {
+    "start": 130,
+    "count": 24
+  },
+  "AT": {
+    "start": 154,
+    "count": 9
+  },
+  "AU": {
+    "start": 163,
+    "count": 8
+  },
+  "AZ": {
+    "start": 171,
+    "count": 75
+  },
+  "BA": {
+    "start": 246,
+    "count": 13
+  },
+  "BB": {
+    "start": 259,
+    "count": 11
+  },
+  "BD": {
+    "start": 270,
+    "count": 70
+  },
+  "BE": {
+    "start": 340,
+    "count": 13
+  },
+  "BF": {
+    "start": 353,
+    "count": 57
+  },
+  "BG": {
+    "start": 410,
+    "count": 28
+  },
+  "BH": {
+    "start": 438,
+    "count": 5
+  },
+  "BI": {
+    "start": 443,
+    "count": 18
+  },
+  "BJ": {
+    "start": 461,
+    "count": 12
+  },
+  "BM": {
+    "start": 473,
+    "count": 9
+  },
+  "BN": {
+    "start": 482,
+    "count": 4
+  },
+  "BO": {
+    "start": 486,
+    "count": 9
+  },
+  "BR": {
+    "start": 495,
+    "count": 27
+  },
+  "BS": {
+    "start": 522,
+    "count": 42
+  },
+  "BT": {
+    "start": 564,
+    "count": 19
+  },
+  "BW": {
+    "start": 583,
+    "count": 10
+  },
+  "BY": {
+    "start": 593,
+    "count": 7
+  },
+  "BZ": {
+    "start": 600,
+    "count": 6
+  },
+  "CA": {
+    "start": 606,
+    "count": 13
+  },
+  "CD": {
+    "start": 619,
+    "count": 26
+  },
+  "CF": {
+    "start": 645,
+    "count": 17
+  },
+  "CG": {
+    "start": 662,
+    "count": 12
+  },
+  "CH": {
+    "start": 674,
+    "count": 26
+  },
+  "CI": {
+    "start": 700,
+    "count": 31
+  },
+  "CL": {
+    "start": 731,
+    "count": 16
+  },
+  "CM": {
+    "start": 747,
+    "count": 10
+  },
+  "CN": {
+    "start": 757,
+    "count": 34
+  },
+  "CO": {
+    "start": 791,
+    "count": 33
+  },
+  "CR": {
+    "start": 824,
+    "count": 7
+  },
+  "CU": {
+    "start": 831,
+    "count": 16
+  },
+  "CV": {
+    "start": 847,
+    "count": 23
+  },
+  "CY": {
+    "start": 870,
+    "count": 6
+  },
+  "CZ": {
+    "start": 876,
+    "count": 90
+  },
+  "DE": {
+    "start": 966,
+    "count": 16
+  },
+  "DJ": {
+    "start": 982,
+    "count": 6
+  },
+  "DK": {
+    "start": 988,
+    "count": 5
+  },
+  "DM": {
+    "start": 993,
+    "count": 10
+  },
+  "DO": {
+    "start": 1003,
+    "count": 31
+  },
+  "DZ": {
+    "start": 1034,
+    "count": 58
+  },
+  "EC": {
+    "start": 1092,
+    "count": 24
+  },
+  "EE": {
+    "start": 1116,
+    "count": 15
+  },
+  "EG": {
+    "start": 1131,
+    "count": 27
+  },
+  "ER": {
+    "start": 1158,
+    "count": 6
+  },
+  "ES": {
+    "start": 1164,
+    "count": 28
+  },
+  "ET": {
+    "start": 1192,
+    "count": 11
+  },
+  "FI": {
+    "start": 1203,
+    "count": 21
+  },
+  "FJ": {
+    "start": 1224,
+    "count": 19
+  },
+  "FM": {
+    "start": 1243,
+    "count": 4
+  },
+  "FR": {
+    "start": 1247,
+    "count": 123
+  },
+  "GA": {
+    "start": 1370,
+    "count": 9
+  },
+  "GB": {
+    "start": 1379,
+    "count": 247
+  },
+  "GD": {
+    "start": 1626,
+    "count": 7
+  },
+  "GE": {
+    "start": 1633,
+    "count": 14
+  },
+  "GH": {
+    "start": 1647,
+    "count": 16
+  },
+  "GM": {
+    "start": 1663,
+    "count": 6
+  },
+  "GN": {
+    "start": 1669,
+    "count": 40
+  },
+  "GQ": {
+    "start": 1709,
+    "count": 9
+  },
+  "GR": {
+    "start": 1718,
+    "count": 38
+  },
+  "GT": {
+    "start": 1756,
+    "count": 21
+  },
+  "GW": {
+    "start": 1777,
+    "count": 11
+  },
+  "GY": {
+    "start": 1788,
+    "count": 10
+  },
+  "HK": {
+    "start": 1798,
+    "count": 17
+  },
+  "HN": {
+    "start": 1815,
+    "count": 18
+  },
+  "HR": {
+    "start": 1833,
+    "count": 20
+  },
+  "HT": {
+    "start": 1853,
+    "count": 10
+  },
+  "HU": {
+    "start": 1863,
+    "count": 42
+  },
+  "ID": {
+    "start": 1905,
+    "count": 34
+  },
+  "IE": {
+    "start": 1939,
+    "count": 29
+  },
+  "IL": {
+    "start": 1968,
+    "count": 6
+  },
+  "IN": {
+    "start": 1974,
+    "count": 36
+  },
+  "IQ": {
+    "start": 2010,
+    "count": 18
+  },
+  "IR": {
+    "start": 2028,
+    "count": 31
+  },
+  "IS": {
+    "start": 2059,
+    "count": 8
+  },
+  "IT": {
+    "start": 2067,
+    "count": 128
+  },
+  "JM": {
+    "start": 2195,
+    "count": 14
+  },
+  "JO": {
+    "start": 2209,
+    "count": 12
+  },
+  "JP": {
+    "start": 2221,
+    "count": 47
+  },
+  "KE": {
+    "start": 2268,
+    "count": 47
+  },
+  "KG": {
+    "start": 2315,
+    "count": 9
+  },
+  "KH": {
+    "start": 2324,
+    "count": 25
+  },
+  "KI": {
+    "start": 2349,
+    "count": 3
+  },
+  "KM": {
+    "start": 2352,
+    "count": 3
+  },
+  "KN": {
+    "start": 2355,
+    "count": 15
+  },
+  "KP": {
+    "start": 2370,
+    "count": 11
+  },
+  "KR": {
+    "start": 2381,
+    "count": 17
+  },
+  "KW": {
+    "start": 2398,
+    "count": 6
+  },
+  "KZ": {
+    "start": 2404,
+    "count": 17
+  },
+  "LA": {
+    "start": 2421,
+    "count": 19
+  },
+  "LB": {
+    "start": 2440,
+    "count": 8
+  },
+  "LC": {
+    "start": 2448,
+    "count": 12
+  },
+  "LI": {
+    "start": 2460,
+    "count": 11
+  },
+  "LK": {
+    "start": 2471,
+    "count": 33
+  },
+  "LR": {
+    "start": 2504,
+    "count": 15
+  },
+  "LS": {
+    "start": 2519,
+    "count": 10
+  },
+  "LT": {
+    "start": 2529,
+    "count": 69
+  },
+  "LU": {
+    "start": 2598,
+    "count": 15
+  },
+  "LV": {
+    "start": 2613,
+    "count": 118
+  },
+  "LY": {
+    "start": 2731,
+    "count": 21
+  },
+  "MA": {
+    "start": 2752,
+    "count": 87
+  },
+  "MC": {
+    "start": 2839,
+    "count": 3
+  },
+  "MD": {
+    "start": 2842,
+    "count": 36
+  },
+  "ME": {
+    "start": 2878,
+    "count": 22
+  },
+  "MG": {
+    "start": 2900,
+    "count": 6
+  },
+  "MH": {
+    "start": 2906,
+    "count": 2
+  },
+  "MK": {
+    "start": 2908,
+    "count": 84
+  },
+  "ML": {
+    "start": 2992,
+    "count": 11
+  },
+  "MM": {
+    "start": 3003,
+    "count": 15
+  },
+  "MN": {
+    "start": 3018,
+    "count": 21
+  },
+  "MR": {
+    "start": 3039,
+    "count": 15
+  },
+  "MT": {
+    "start": 3054,
+    "count": 67
+  },
+  "MU": {
+    "start": 3121,
+    "count": 17
+  },
+  "MV": {
+    "start": 3138,
+    "count": 26
+  },
+  "MW": {
+    "start": 3164,
+    "count": 30
+  },
+  "MX": {
+    "start": 3194,
+    "count": 32
+  },
+  "MY": {
+    "start": 3226,
+    "count": 16
+  },
+  "MZ": {
+    "start": 3242,
+    "count": 11
+  },
+  "NA": {
+    "start": 3253,
+    "count": 14
+  },
+  "NE": {
+    "start": 3267,
+    "count": 7
+  },
+  "NG": {
+    "start": 3274,
+    "count": 37
+  },
+  "NI": {
+    "start": 3311,
+    "count": 17
+  },
+  "NL": {
+    "start": 3328,
+    "count": 15
+  },
+  "NO": {
+    "start": 3343,
+    "count": 21
+  },
+  "NP": {
+    "start": 3364,
+    "count": 19
+  },
+  "NR": {
+    "start": 3383,
+    "count": 14
+  },
+  "NZ": {
+    "start": 3397,
+    "count": 17
+  },
+  "OM": {
+    "start": 3414,
+    "count": 13
+  },
+  "PA": {
+    "start": 3427,
+    "count": 13
+  },
+  "PE": {
+    "start": 3440,
+    "count": 25
+  },
+  "PG": {
+    "start": 3465,
+    "count": 21
+  },
+  "PH": {
+    "start": 3486,
+    "count": 97
+  },
+  "PK": {
+    "start": 3583,
+    "count": 8
+  },
+  "PL": {
+    "start": 3591,
+    "count": 16
+  },
+  "PT": {
+    "start": 3607,
+    "count": 20
+  },
+  "PW": {
+    "start": 3627,
+    "count": 16
+  },
+  "PY": {
+    "start": 3643,
+    "count": 17
+  },
+  "QA": {
+    "start": 3660,
+    "count": 8
+  },
+  "RO": {
+    "start": 3668,
+    "count": 42
+  },
+  "RS": {
+    "start": 3710,
+    "count": 26
+  },
+  "RU": {
+    "start": 3736,
+    "count": 84
+  },
+  "RW": {
+    "start": 3820,
+    "count": 5
+  },
+  "SA": {
+    "start": 3825,
+    "count": 13
+  },
+  "SB": {
+    "start": 3838,
+    "count": 10
+  },
+  "SC": {
+    "start": 3848,
+    "count": 24
+  },
+  "SD": {
+    "start": 3872,
+    "count": 18
+  },
+  "SE": {
+    "start": 3890,
+    "count": 20
+  },
+  "SG": {
+    "start": 3910,
+    "count": 5
+  },
+  "SI": {
+    "start": 3915,
+    "count": 211
+  },
+  "SK": {
+    "start": 4126,
+    "count": 8
+  },
+  "SL": {
+    "start": 4134,
+    "count": 4
+  },
+  "SM": {
+    "start": 4138,
+    "count": 9
+  },
+  "SN": {
+    "start": 4147,
+    "count": 14
+  },
+  "SO": {
+    "start": 4161,
+    "count": 16
+  },
+  "SR": {
+    "start": 4177,
+    "count": 10
+  },
+  "SS": {
+    "start": 4187,
+    "count": 10
+  },
+  "ST": {
+    "start": 4197,
+    "count": 2
+  },
+  "SV": {
+    "start": 4199,
+    "count": 14
+  },
+  "SY": {
+    "start": 4213,
+    "count": 14
+  },
+  "SZ": {
+    "start": 4227,
+    "count": 4
+  },
+  "TD": {
+    "start": 4231,
+    "count": 23
+  },
+  "TG": {
+    "start": 4254,
+    "count": 5
+  },
+  "TH": {
+    "start": 4259,
+    "count": 78
+  },
+  "TJ": {
+    "start": 4337,
+    "count": 4
+  },
+  "TL": {
+    "start": 4341,
+    "count": 12
+  },
+  "TM": {
+    "start": 4353,
+    "count": 6
+  },
+  "TN": {
+    "start": 4359,
+    "count": 23
+  },
+  "TO": {
+    "start": 4382,
+    "count": 5
+  },
+  "TR": {
+    "start": 4387,
+    "count": 81
+  },
+  "TT": {
+    "start": 4468,
+    "count": 16
+  },
+  "TV": {
+    "start": 4484,
+    "count": 8
+  },
+  "TW": {
+    "start": 4492,
+    "count": 22
+  },
+  "TZ": {
+    "start": 4514,
+    "count": 31
+  },
+  "UA": {
+    "start": 4545,
+    "count": 26
+  },
+  "UG": {
+    "start": 4571,
+    "count": 125
+  },
+  "US": {
+    "start": 4696,
+    "count": 66
+  },
+  "UY": {
+    "start": 4762,
+    "count": 19
+  },
+  "UZ": {
+    "start": 4781,
+    "count": 14
+  },
+  "VC": {
+    "start": 4795,
+    "count": 6
+  },
+  "VE": {
+    "start": 4801,
+    "count": 25
+  },
+  "VN": {
+    "start": 4826,
+    "count": 63
+  },
+  "VU": {
+    "start": 4889,
+    "count": 6
+  },
+  "WS": {
+    "start": 4895,
+    "count": 11
+  },
+  "XK": {
+    "start": 4906,
+    "count": 7
+  },
+  "YE": {
+    "start": 4913,
+    "count": 21
+  },
+  "ZA": {
+    "start": 4934,
+    "count": 9
+  },
+  "ZM": {
+    "start": 4943,
+    "count": 10
+  },
+  "ZW": {
+    "start": 4953,
+    "count": 10
+  }
+}

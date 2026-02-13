@@ -37,8 +37,24 @@ export const compare = <T extends ICountry | IState | ICity>(
 
 export const convertArrayToObject = (keys: string[], arr: string[][]): ICity[] => {
 	const result = arr.map((subArr) => {
-		return Object.fromEntries(keys.map((key, index) => [key, subArr[index]]))
-	})
+		return Object.fromEntries(keys.map((key, index) => {
+			return [key, subArr[index]];
+		}));
+	});
 
 	return (result as unknown as ICity[]);
-}
+};
+
+export const convertSliceToObjects = (keys: string[], arr: string[][], start: number, count: number): ICity[] => {
+	const end = start + count;
+	const result: ICity[] = [];
+	for (let i = start; i < end; i++) {
+		const subArr = arr[i];
+		const obj: any = {};
+		for (let k = 0; k < keys.length; k++) {
+			obj[keys[k]] = subArr[k];
+		}
+		result.push(obj);
+	}
+	return result;
+};

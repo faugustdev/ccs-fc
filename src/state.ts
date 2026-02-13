@@ -1,6 +1,9 @@
 import stateList from './assets/state.json';
-import { findEntryByCode, findStateByCodeAndCountryCode, compare } from './utils';
+import stateIndex from './assets/state-index.json';
+import { findStateByCodeAndCountryCode, compare } from './utils';
 import { IState } from './interface';
+
+const stateIndexTyped = stateIndex as { [countryCode: string]: { start: number; count: number } };
 
 // Get a list of all states.
 export function getAllStates(): IState[] {
@@ -10,10 +13,11 @@ export function getAllStates(): IState[] {
 // Get a list of states belonging to a specific country.
 export function getStatesOfCountry(countryCode: string = ''): IState[] {
 	if (!countryCode) return [];
-	// get data from file or cache
-	const states = stateList.filter((value) => {
-		return value.countryCode === countryCode;
-	});
+
+	const entry = stateIndexTyped[countryCode];
+	if (!entry) return [];
+
+	const states = stateList.slice(entry.start, entry.start + entry.count);
 	return states.sort(compare);
 }
 
@@ -22,17 +26,6 @@ export function getStateByCodeAndCountry(stateCode: string, countryCode: string)
 	if (!countryCode) return undefined;
 
 	return findStateByCodeAndCountryCode(stateList, stateCode, countryCode);
-}
-
-// to be deprecate
-export function getStateByCode(isoCode: string): IState | undefined {
-	// eslint-disable-next-line no-console
-	console.warn(
-		`WARNING! 'getStateByCode' has been deprecated, please use the new 'getStateByCodeAndCountry' function instead!`,
-	);
-	if (!isoCode) return undefined;
-
-	return findEntryByCode(stateList, isoCode);
 }
 
 function sortByIsoCode(countries: IState[]): IState[] {
@@ -47,6 +40,5 @@ export default {
 	getAllStates,
 	getStatesOfCountry,
 	getStateByCodeAndCountry,
-	getStateByCode,
 	sortByIsoCode,
 };

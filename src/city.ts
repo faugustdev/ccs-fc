@@ -1,5 +1,6 @@
 import cityList from './assets/city.json';
-import { compare, convertArrayToObject } from './utils';
+import cityIndex from './assets/city-index.json';
+import { compare, convertSliceToObjects } from './utils';
 import { ICity } from './interface';
 
 const KEYS = [
@@ -8,18 +9,41 @@ const KEYS = [
 	"stateCode",
 	"latitude",
 	"longitude"
-]
+];
 
-let convertedCityList: ICity[] = [];
+// Per-country cache to avoid re-converting the same slice
+const countryCache = new Map<string, ICity[]>();
+
+// Full list cache (only populated if getAllCities is called)
+let allCitiesCache: ICity[] | null = null;
+
+const cityIndexTyped = cityIndex as { [countryCode: string]: { start: number; count: number; states: { [stateCode: string]: { start: number; count: number } } } };
+
 // Get a list of all cities.
-function getAllCities(keys: string[] = KEYS): ICity[] {
-	if (convertedCityList.length) {
-		return convertedCityList;
+function getAllCities(): ICity[] {
+	if (allCitiesCache) {
+		return allCitiesCache;
 	}
 
 	const cityJSON: string[][] = cityList;
-	convertedCityList = convertArrayToObject(keys ?? KEYS, cityJSON);
-	return (convertedCityList as unknown as ICity[])
+	allCitiesCache = convertSliceToObjects(KEYS, cityJSON, 0, cityJSON.length);
+	return allCitiesCache;
+}
+
+// Get a list of cities belonging to a specific country.
+function getCitiesOfCountry(countryCode: string): ICity[] | undefined {
+	if (!countryCode) return [];
+
+	const entry = cityIndexTyped[countryCode];
+	if (!entry) return [];
+
+	const cached = countryCache.get(countryCode);
+	if (cached) return cached;
+
+	const cities = convertSliceToObjects(KEYS, cityList, entry.start, entry.count);
+	cities.sort(compare);
+	countryCache.set(countryCode, cities);
+	return cities;
 }
 
 // Get a list of cities belonging to a specific state and country.
@@ -27,22 +51,13 @@ function getCitiesOfState(countryCode: string, stateCode: string): ICity[] {
 	if (!stateCode) return [];
 	if (!countryCode) return [];
 
-	const cityList = getAllCities();
-	const cities = (cityList as ICity[]).filter((value: { countryCode: string; stateCode: string }) => {
-		return value.countryCode === countryCode && value.stateCode === stateCode;
-	});
+	const countryEntry = cityIndexTyped[countryCode];
+	if (!countryEntry) return [];
 
-	return cities.sort(compare);
-}
+	const stateEntry = countryEntry.states[stateCode];
+	if (!stateEntry) return [];
 
-// Get a list of cities belonging to a specific country.
-function getCitiesOfCountry(countryCode: string): ICity[] | undefined {
-	if (!countryCode) return [];
-
-	const cityList = getAllCities();
-	const cities = (cityList as ICity[]).filter((value: { countryCode: string }) => {
-		return value.countryCode === countryCode;
-	});
+	const cities = convertSliceToObjects(KEYS, cityList, stateEntry.start, stateEntry.count);
 	return cities.sort(compare);
 }
 
