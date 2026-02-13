@@ -48,6 +48,54 @@ const executeAllTests = (City: any) => {
 			const cities: any = City.getCitiesOfState(countryCode, stateCode);
 			expect(cities.length).toEqual(0);
 		});
+
+		test('getCitiesOfCountry returns cities for Spain', () => {
+			const cities: any = City.getCitiesOfCountry('ES');
+			expect(cities.length).toBeGreaterThan(0);
+			expect(cities[0]).toHaveProperty('name');
+			expect(cities[0]).toHaveProperty('countryCode', 'ES');
+			expect(cities[0]).toHaveProperty('stateCode');
+			expect(cities[0]).toHaveProperty('latitude');
+			expect(cities[0]).toHaveProperty('longitude');
+		});
+
+		test('getCitiesOfCountry returns empty for undefined code', () => {
+			let code;
+			const cities: any = City.getCitiesOfCountry(code);
+			expect(cities.length).toEqual(0);
+		});
+
+		test('getCitiesOfCountry returns empty for invalid code', () => {
+			const cities: any = City.getCitiesOfCountry('ZZ');
+			expect(cities.length).toEqual(0);
+		});
+
+		test('getAllCities returns all cities', () => {
+			const cities: ICity[] = City.getAllCities();
+			expect(cities.length).toBeGreaterThan(140000);
+			expect(cities[0]).toHaveProperty('name');
+			expect(cities[0]).toHaveProperty('countryCode');
+		});
+
+		test('getAllCities returns cached result on second call', () => {
+			const first = City.getAllCities();
+			const second = City.getAllCities();
+			expect(first).toBe(second);
+		});
+
+		test('sortByStateAndName sorts correctly', () => {
+			const cities: ICity[] = [
+				{ name: 'Zaragoza', countryCode: 'ES', stateCode: 'AR', latitude: '0', longitude: '0' },
+				{ name: 'Madrid', countryCode: 'ES', stateCode: 'MD', latitude: '0', longitude: '0' },
+				{ name: 'Alcalá', countryCode: 'ES', stateCode: 'MD', latitude: '0', longitude: '0' },
+				{ name: 'Barcelona', countryCode: 'ES', stateCode: 'CT', latitude: '0', longitude: '0' },
+			];
+			const sorted = City.sortByStateAndName(cities);
+			const names = sorted.map((c: ICity) => {
+				return c.name;
+			});
+			expect(names).toEqual(['Zaragoza', 'Barcelona', 'Alcalá', 'Madrid']);
+		});
 	});
 };
 export default executeAllTests;
