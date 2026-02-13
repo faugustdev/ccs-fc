@@ -1,6 +1,8 @@
 node_modules
 lib
 coverage
+CLAUDE.md
+firebase-debug.log
 # Ignore all the files inside the node_modules folder
 data/**/*.*
 

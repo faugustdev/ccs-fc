@@ -1,5 +1,7 @@
 # @augustdev/ccs-fc
 
+**C**ountry **C**ities **S**tates - **F**ast **C**harged
+
 Optimized fork of [country-state-city](https://github.com/harpreetkhalsagtbit/country-state-city) for fetching Countries, States and Cities.
 
 Data Source: [dr5hn/countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database)
