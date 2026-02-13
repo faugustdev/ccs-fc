@@ -1,12 +1,16 @@
 import countryList from './assets/country.json';
-import { compare, findEntryByCode } from './utils';
+import { compare } from './utils';
 import { ICountry } from './interface';
+
+// O(1) lookup map by isoCode
+const countryMap = new Map<string, ICountry>();
+countryList.forEach((c: ICountry) => { countryMap.set(c.isoCode, c); });
 
 // Get a country by isoCode.
 function getCountryByCode(isoCode: string): ICountry | undefined {
 	if (!isoCode) return undefined;
 
-	return findEntryByCode(countryList, isoCode);
+	return countryMap.get(isoCode);
 }
 
 // Get a list of all countries.

@@ -11,8 +11,8 @@ Data Source: [dr5hn/countries-states-cities-database](https://github.com/dr5hn/c
 | Problem | Original (v3) | This fork (v4) |
 |---------|---------------|----------------|
 | **Bundle size** | Importing `Country` alone pulls in 14MB of city data | Subpath exports: `@augustdev/ccs-fc/country` loads ~96KB |
-| **Query speed** | `getCitiesOfState` scans all 148K cities (O(n)) | Pre-built index: O(1) lookup + converts only the requested slice |
-| **Memory** | Parsing city.json allocates 30-50MB of heap | Lazy per-country cache: ~200KB per queried country |
+| **Query speed** | `getCitiesOfState` scans all 148K cities (O(n)) | O(1) lookups via hash maps and per-country files |
+| **Memory** | Parsing city.json allocates 30-50MB of heap | Per-country loading: `getCitiesOfState('IN', 'DL')` loads only 127KB |
 
 ## Install
 
@@ -31,7 +31,7 @@ import { Country, State, City } from '@augustdev/ccs-fc';
 // Tree-shakeable subpath imports (recommended)
 import Country from '@augustdev/ccs-fc/country'; // ~96KB
 import State from '@augustdev/ccs-fc/state';     // ~550KB
-import City from '@augustdev/ccs-fc/city';        // ~8MB (only when you need cities)
+import City from '@augustdev/ccs-fc/city';        // loads per-country on demand (~127KB for India)
 
 // Interfaces
 import { ICountry, IState, ICity } from '@augustdev/ccs-fc';
@@ -136,7 +136,7 @@ City.getCitiesOfCountry('IN')
 
 #### `City.getAllCities()`
 
-Returns all 148K cities. **Warning**: this converts the entire dataset into objects and uses significant memory. Prefer `getCitiesOfCountry` or `getCitiesOfState` when possible.
+Returns all 148K cities. **Warning**: this loads all 192 country files and uses significant memory. Prefer `getCitiesOfCountry` or `getCitiesOfState` when possible.
 
 Returns: `ICity[]`
 

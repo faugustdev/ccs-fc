@@ -1,25 +1,5 @@
 import { ICountry, IState, ICity } from '../interface';
 
-export const findEntryByCode = (source: any, code: string) => {
-	if (code && source != null) {
-		const codex = source.findIndex((c: any) => {
-			return c.isoCode === code;
-		});
-		return codex !== -1 ? source[codex] : undefined;
-	}
-	return undefined;
-};
-
-export const findStateByCodeAndCountryCode = (source: any, code: string, countryCode: string) => {
-	if (code && countryCode && source != null) {
-		const codex = source.findIndex((c: any) => {
-			return c.isoCode === code && c.countryCode === countryCode;
-		});
-		return codex !== -1 ? source[codex] : undefined;
-	}
-	return undefined;
-};
-
 export function defaultKeyToCompare<T extends ICountry | IState | ICity>(entity: T) {
 	return entity.name;
 }
@@ -33,28 +13,4 @@ export const compare = <T extends ICountry | IState | ICity>(
 	if (keyToCompare(a) < keyToCompare(b)) return -1;
 	if (keyToCompare(a) > keyToCompare(b)) return 1;
 	return 0;
-};
-
-export const convertArrayToObject = (keys: string[], arr: string[][]): ICity[] => {
-	const result = arr.map((subArr) => {
-		return Object.fromEntries(keys.map((key, index) => {
-			return [key, subArr[index]];
-		}));
-	});
-
-	return (result as unknown as ICity[]);
-};
-
-export const convertSliceToObjects = (keys: string[], arr: string[][], start: number, count: number): ICity[] => {
-	const end = start + count;
-	const result: ICity[] = [];
-	for (let i = start; i < end; i++) {
-		const subArr = arr[i];
-		const obj: any = {};
-		for (let k = 0; k < keys.length; k++) {
-			obj[keys[k]] = subArr[k];
-		}
-		result.push(obj);
-	}
-	return result;
 };

@@ -1,69 +1,99 @@
 import fs from 'fs';
 import path from 'path';
 
-interface StateIndexEntry {
-	start: number;
-	count: number;
-}
-
-interface CityCountryIndexEntry {
-	start: number;
-	count: number;
-	states: { [stateCode: string]: StateIndexEntry };
-}
-
 interface StateCountryIndexEntry {
 	start: number;
 	count: number;
 }
 
+type CountryCityData = { [state: string]: Array<[string, number, number]> };
+type GroupedCityData = { [country: string]: CountryCityData };
+
 const ASSETS_DIR = path.resolve(__dirname, '..', 'assets');
+const CITIES_DIR = path.join(ASSETS_DIR, 'cities');
 
 function buildCityIndex() {
 	const cityPath = path.join(ASSETS_DIR, 'city.json');
-	const raw: string[][] = JSON.parse(fs.readFileSync(cityPath, 'utf-8'));
 
-	// Sort by countryCode (index 1), then stateCode (index 2), then name (index 0)
-	raw.sort((a, b) => {
-		if (a[1] < b[1]) return -1;
-		if (a[1] > b[1]) return 1;
-		if (a[2] < b[2]) return -1;
-		if (a[2] > b[2]) return 1;
-		if (a[0] < b[0]) return -1;
-		if (a[0] > b[0]) return 1;
-		return 0;
-	});
+	let grouped: GroupedCityData;
 
-	// Build index
-	const index: { [countryCode: string]: CityCountryIndexEntry } = {};
-	let i = 0;
-	while (i < raw.length) {
-		const countryCode = raw[i][1];
-		const countryStart = i;
-		const states: { [stateCode: string]: StateIndexEntry } = {};
+	if (fs.existsSync(cityPath)) {
+		const parsed = JSON.parse(fs.readFileSync(cityPath, 'utf-8'));
 
-		while (i < raw.length && raw[i][1] === countryCode) {
-			const stateCode = raw[i][2];
-			const stateStart = i;
+		if (Array.isArray(parsed)) {
+			// Flat format: string[][] — [name, countryCode, stateCode, latStr, lngStr]
+			const raw: string[][] = parsed;
+			grouped = {};
 
-			while (i < raw.length && raw[i][1] === countryCode && raw[i][2] === stateCode) {
-				i++;
+			for (let i = 0; i < raw.length; i++) {
+				const entry = raw[i];
+				const name = entry[0];
+				const countryCode = entry[1];
+				const stateCode = entry[2];
+				const lat = parseFloat(entry[3]) || 0;
+				const lng = parseFloat(entry[4]) || 0;
+
+				if (!grouped[countryCode]) {
+					grouped[countryCode] = {};
+				}
+				if (!grouped[countryCode][stateCode]) {
+					grouped[countryCode][stateCode] = [];
+				}
+				grouped[countryCode][stateCode].push([name, lat, lng]);
 			}
-
-			states[stateCode] = { start: stateStart, count: i - stateStart };
+		} else {
+			// Already in grouped format
+			grouped = parsed as GroupedCityData;
 		}
-
-		index[countryCode] = { start: countryStart, count: i - countryStart, states };
+	} else {
+		// No monolithic city.json — read back from per-country files
+		grouped = {};
+		if (fs.existsSync(CITIES_DIR)) {
+			const files = fs.readdirSync(CITIES_DIR).filter((f) => {
+				return f.endsWith('.json') && f !== '_manifest.json';
+			});
+			for (const file of files) {
+				const cc = file.replace('.json', '');
+				grouped[cc] = JSON.parse(fs.readFileSync(path.join(CITIES_DIR, file), 'utf-8'));
+			}
+		}
 	}
 
-	// Write sorted city.json back
-	fs.writeFileSync(cityPath, JSON.stringify(raw, null, 3));
-	console.log(`Wrote sorted city.json (${raw.length} cities)`);
+	// Sort cities within each state by name
+	const countryKeys = Object.keys(grouped).sort();
 
-	// Write city-index.json
-	const indexPath = path.join(ASSETS_DIR, 'city-index.json');
-	fs.writeFileSync(indexPath, JSON.stringify(index, null, 2));
-	console.log(`Wrote city-index.json (${Object.keys(index).length} countries)`);
+	// Ensure cities/ output directory exists
+	if (!fs.existsSync(CITIES_DIR)) {
+		fs.mkdirSync(CITIES_DIR, { recursive: true });
+	}
+
+	let totalCities = 0;
+	for (const cc of countryKeys) {
+		const sorted: CountryCityData = {};
+		const stateKeys = Object.keys(grouped[cc]).sort();
+		for (const sc of stateKeys) {
+			sorted[sc] = grouped[cc][sc].sort((a, b) => {
+				if (a[0] < b[0]) return -1;
+				if (a[0] > b[0]) return 1;
+				return 0;
+			});
+			totalCities += sorted[sc].length;
+		}
+		// Write per-country file
+		fs.writeFileSync(path.join(CITIES_DIR, `${cc}.json`), JSON.stringify(sorted));
+	}
+
+	// Write manifest (list of country codes with city data)
+	fs.writeFileSync(path.join(CITIES_DIR, '_manifest.json'), JSON.stringify(countryKeys));
+
+	console.log(`Wrote ${countryKeys.length} per-country city files + _manifest.json (${totalCities} cities total)`);
+
+	// Clean up legacy files
+	const cityIndexPath = path.join(ASSETS_DIR, 'city-index.json');
+	if (fs.existsSync(cityIndexPath)) {
+		fs.unlinkSync(cityIndexPath);
+		console.log('Removed city-index.json (no longer needed)');
+	}
 }
 
 function buildStateIndex() {

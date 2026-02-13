@@ -1,6 +1,6 @@
 {
 	"name": "@augustdev/ccs-fc",
-	"version": "4.0.0",
+	"version": "4.1.0",
 	"description": "Optimized fork of country-state-city. Indexed lookups and tree-shakeable subpath exports for countries, states, and cities.",
 	"main": "./lib/cjs/index.js",
 	"module": "./lib/index.js",
@@ -29,6 +29,7 @@
 	},
 	"sideEffects": false,
 	"scripts": {
+		"pretest": "npm run build-index",
 		"test": "jest",
 		"build-index": "ts-node src/scripts/buildIndex.ts",
 		"build": "npm run build-index && tsc -p tsconfig.json && tsc -p tsconfig-cjs.json && npm run minify",

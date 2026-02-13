@@ -1,9 +1,13 @@
 import stateList from './assets/state.json';
 import stateIndex from './assets/state-index.json';
-import { findStateByCodeAndCountryCode, compare } from './utils';
+import { compare } from './utils';
 import { IState } from './interface';
 
 const stateIndexTyped = stateIndex as { [countryCode: string]: { start: number; count: number } };
+
+// O(1) lookup map by "countryCode-isoCode"
+const stateMap = new Map<string, IState>();
+stateList.forEach((s: IState) => { stateMap.set(`${s.countryCode}-${s.isoCode}`, s); });
 
 // Get a list of all states.
 export function getAllStates(): IState[] {
@@ -25,7 +29,7 @@ export function getStateByCodeAndCountry(stateCode: string, countryCode: string)
 	if (!stateCode) return undefined;
 	if (!countryCode) return undefined;
 
-	return findStateByCodeAndCountryCode(stateList, stateCode, countryCode);
+	return stateMap.get(`${countryCode}-${stateCode}`);
 }
 
 function sortByIsoCode(countries: IState[]): IState[] {
